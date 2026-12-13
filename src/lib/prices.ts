@@ -1,5 +1,5 @@
 /**
- * Cotações em R$ via API pública da CoinGecko (sem chave).
+ * Cotações em US$ via API pública da CoinGecko (sem chave).
  * Nunca inventa preço: se a API falhar, o app usa a cotação manual ou a última salva, sinalizando que pode estar desatualizada.
  */
 import Decimal from 'decimal.js'
@@ -21,13 +21,13 @@ export async function fetchLivePrices(ids: string[]): Promise<Map<string, LivePr
   const out = new Map<string, LivePrice>()
   const unique = [...new Set(ids.filter(Boolean))]
   if (!unique.length) return out
-  const data = await get<Record<string, { brl?: number; last_updated_at?: number }>>(
-    `/simple/price?ids=${encodeURIComponent(unique.join(','))}&vs_currencies=brl&include_last_updated_at=true&precision=full`,
+  const data = await get<Record<string, { usd?: number; last_updated_at?: number }>>(
+    `/simple/price?ids=${encodeURIComponent(unique.join(','))}&vs_currencies=usd&include_last_updated_at=true&precision=full`,
   )
   for (const id of unique) {
     const v = data[id]
-    if (v && typeof v.brl === 'number' && v.brl > 0) {
-      out.set(id, { price: new Decimal(v.brl).toFixed(), updatedAt: new Date((v.last_updated_at ?? Date.now() / 1000) * 1000).toISOString() })
+    if (v && typeof v.usd === 'number' && v.usd > 0) {
+      out.set(id, { price: new Decimal(v.usd).toFixed(), updatedAt: new Date((v.last_updated_at ?? Date.now() / 1000) * 1000).toISOString() })
     }
   }
   return out
@@ -42,9 +42,9 @@ export async function searchCoins(q: string): Promise<CoinHit[]> {
   return d.coins.slice(0, 8).map((c) => ({ id: c.id, symbol: c.symbol.toUpperCase(), name: c.name, thumb: c.thumb, rank: c.market_cap_rank }))
 }
 
-/** Fechamento diário em R$ (máx. 365 dias na API pública). Chave = YYYY-MM-DD (UTC). */
+/** Fechamento diário em US$ (máx. 365 dias na API pública). Chave = YYYY-MM-DD (UTC). */
 export async function fetchDailyHistory(id: string, days: number): Promise<Map<string, Decimal>> {
-  const d = await get<{ prices: [number, number][] }>(`/coins/${encodeURIComponent(id)}/market_chart?vs_currency=brl&days=${Math.min(Math.max(days, 1), 365)}&interval=daily`)
+  const d = await get<{ prices: [number, number][] }>(`/coins/${encodeURIComponent(id)}/market_chart?vs_currency=usd&days=${Math.min(Math.max(days, 1), 365)}&interval=daily`)
   const m = new Map<string, Decimal>()
   for (const [ts, p] of d.prices) m.set(new Date(ts).toISOString().slice(0, 10), new Decimal(p))
   return m
