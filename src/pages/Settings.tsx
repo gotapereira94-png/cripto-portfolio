@@ -32,11 +32,11 @@ export default function SettingsPage() {
     if (error) toast.error(error.message); else { toast.success('Senha alterada'); setPw(''); setPw2('') }
   }
   function exportCsv() {
-    const head = ['data', 'ativo', 'tipo', 'quantidade', 'cotacao_brl', 'total_brl', 'custo_deposito_brl', 'corretora', 'de', 'para', 'taxas', 'observacoes']
+    const head = ['data', 'ativo', 'tipo', 'quantidade', 'cotacao_usd', 'total_usd', 'custo_deposito_usd', 'corretora', 'de', 'para', 'taxas', 'observacoes']
     const esc = (v: unknown) => { const s = v == null ? '' : String(v); return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s }
     const lines = [...p.operations].reverse().map((o) => [
       o.occurred_at, p.assetById.get(o.asset_id)?.symbol, o.type, o.quantity, o.unit_price, o.total, o.cost_basis, o.exchange, o.from_wallet, o.to_wallet,
-      o.operation_fees.map((f) => `${f.kind}:${f.amount}${f.currency === 'BRL' ? 'BRL' : 'ATIVO'}`).join(' '), o.note,
+      o.operation_fees.map((f) => `${f.kind}:${f.amount}${f.currency === 'BRL' ? 'USD' : 'ATIVO'}`).join(' '), o.note,
     ].map(esc).join(';'))
     const blob = new Blob(['﻿' + [head.join(';'), ...lines].join('\n')], { type: 'text/csv;charset=utf-8' })
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `operacoes-cripto-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(a.href)
