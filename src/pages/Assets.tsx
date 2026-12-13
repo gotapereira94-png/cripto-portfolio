@@ -77,7 +77,7 @@ function ManualPrice({ asset, onClose }: { asset: Asset | null; onClose: () => v
   return (
     <Modal open={open} onClose={onClose} title={`Cotação manual — ${asset?.symbol ?? ''}`}>
       <p className="mb-4 text-sm text-muted">Usada quando a cotação automática não está disponível (ou o ativo não tem ID na CoinGecko). Aparece marcada como manual.</p>
-      <Label>Preço em R$ por unidade</Label>
+      <Label>Preço em US$ por unidade</Label>
       <Input autoFocus inputMode="decimal" className="num" placeholder={asset?.manual_price ? toInput(asset.manual_price) : '0,00'} value={v} onChange={(e) => setV(e.target.value)} />
       <div className="mt-4 flex gap-2">
         {asset?.manual_price && <Button variant="outline" className="flex-1" onClick={async () => { await set.mutateAsync({ id: asset.id, price: null }); toast.success('Cotação manual removida'); setV(''); onClose() }}>Remover</Button>}
@@ -115,9 +115,9 @@ function SaleSimulator({ sim, exitFeePct, onClose }: { sim: { asset: Asset; v: A
       {s && (<div className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
           <div><Label hint={`saldo ${qty(s.quantity)}`}>Quantidade</Label><Input inputMode="decimal" className="num" placeholder={toInput(s.quantity)} value={q} onChange={(e) => setQ(e.target.value)} /></div>
-          <div><Label>Preço (R$)</Label><Input inputMode="decimal" className="num" placeholder={sim?.v.quote ? toInput(new Decimal(sim.v.quote.price).toDecimalPlaces(2)) : 'informe'} value={pr} onChange={(e) => setPr(e.target.value)} /></div>
+          <div><Label>Preço (US$)</Label><Input inputMode="decimal" className="num" placeholder={sim?.v.quote ? toInput(new Decimal(sim.v.quote.price).toDecimalPlaces(2)) : 'informe'} value={pr} onChange={(e) => setPr(e.target.value)} /></div>
           <div><Label>Taxa de saída (%)</Label><Input inputMode="decimal" className="num" placeholder={toInput(exitFeePct)} value={fee} onChange={(e) => setFee(e.target.value)} /></div>
-          <div><Label hint="saque etc.">Taxa fixa (R$)</Label><Input inputMode="decimal" className="num" placeholder="0,00" value={fixedFee} onChange={(e) => setFixedFee(e.target.value)} /></div>
+          <div><Label hint="saque etc.">Taxa fixa (US$)</Label><Input inputMode="decimal" className="num" placeholder="0,00" value={fixedFee} onChange={(e) => setFixedFee(e.target.value)} /></div>
         </div>
         {err && <p className="text-sm text-down">{err}</p>}
         {!pd && <p className="text-sm text-warn">Sem cotação: informe o preço.</p>}
