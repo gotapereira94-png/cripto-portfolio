@@ -11,8 +11,8 @@ import { Button, Card, Input, Label, PageTitle, Select, Spinner, Textarea } from
 import { cn } from '@/lib/utils'
 
 const TYPES: { id: OperationType; label: string; icon: React.ElementType; help: string }[] = [
-  { id: 'compra', label: 'Compra', icon: ArrowDownLeft, help: 'Comprou cripto pagando em reais.' },
-  { id: 'venda', label: 'Venda', icon: ArrowUpRight, help: 'Vendeu cripto e recebeu reais. Gera lucro ou prejuízo realizado.' },
+  { id: 'compra', label: 'Compra', icon: ArrowDownLeft, help: 'Comprou cripto pagando em dólar.' },
+  { id: 'venda', label: 'Venda', icon: ArrowUpRight, help: 'Vendeu cripto e recebeu dólar. Gera lucro ou prejuízo realizado.' },
   { id: 'transferencia', label: 'Transferência', icon: ArrowLeftRight, help: 'Moveu entre carteiras/corretoras suas. Não é lucro nem prejuízo; só as taxas contam.' },
   { id: 'deposito', label: 'Depósito', icon: Download, help: 'Cripto que entrou sem compra registrada aqui (ex.: saldo antigo, recebimento). Informe o custo se souber.' },
   { id: 'saque', label: 'Saque', icon: Upload, help: 'Cripto que saiu do seu controle sem venda (ex.: pagamento, presente). Sai pelo custo médio, sem lucro.' },
@@ -176,14 +176,14 @@ export default function NewOperation() {
             </div>
             {(priced || type === 'deposito' || type === 'saque') && (
               <div>
-                <Label hint={priced ? undefined : 'opcional'}>Cotação (R$)</Label>
+                <Label hint={priced ? undefined : 'opcional'}>Cotação (US$)</Label>
                 <Input inputMode="decimal" className="num" placeholder="0,00" value={vals.unitPrice} onChange={(e) => setField('unitPrice', e.target.value)} />
                 {quote && <button type="button" onClick={() => setField('unitPrice', toInput(new Decimal(quote.price).toDecimalPlaces(8)))} className="mt-1 block text-left text-xs text-muted hover:text-up cursor-pointer">Usar atual: {price(quote.price)}</button>}
               </div>
             )}
             {priced && (
               <div>
-                <Label>{type === 'compra' ? 'Valor pago (R$)' : 'Valor bruto (R$)'}</Label>
+                <Label>{type === 'compra' ? 'Valor pago (US$)' : 'Valor bruto (US$)'}</Label>
                 <Input inputMode="decimal" className="num" placeholder="0,00" value={vals.total} onChange={(e) => setField('total', e.target.value)} />
               </div>
             )}
@@ -192,7 +192,7 @@ export default function NewOperation() {
 
           {type === 'deposito' && (
             <div>
-              <Label hint="opcional">Custo de aquisição total (R$)</Label>
+              <Label hint="opcional">Custo de aquisição total (US$)</Label>
               <Input inputMode="decimal" className="num" placeholder="Se vazio: quantidade × cotação, ou zero" value={costBasis} onChange={(e) => setCostBasis(e.target.value)} />
             </div>
           )}
@@ -221,7 +221,7 @@ export default function NewOperation() {
                   </Select>
                   <Input inputMode="decimal" className="num" placeholder="0,00" value={f.amount} onChange={(e) => setFees(fees.map((x, j) => (j === i ? { ...x, amount: e.target.value } : x)))} />
                   <Select value={f.currency} onChange={(e) => setFees(fees.map((x, j) => (j === i ? { ...x, currency: e.target.value as FeeCurrency } : x)))} className="row-start-2 sm:row-start-auto">
-                    <option value="BRL">em R$</option>
+                    <option value="BRL">em US$</option>
                     <option value="ATIVO">em {asset?.symbol ?? 'cripto'}</option>
                   </Select>
                   <Button variant="ghost" className="row-start-2 px-2.5 sm:row-start-auto" onClick={() => setFees(fees.filter((_, j) => j !== i))} aria-label="Remover taxa"><Trash2 className="size-4" /></Button>
