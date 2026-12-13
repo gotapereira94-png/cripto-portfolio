@@ -3,11 +3,11 @@ import Decimal from 'decimal.js'
 type N = Decimal | number | string | null | undefined
 const toNum = (v: N) => (v == null ? null : v instanceof Decimal ? v.toNumber() : Number(v))
 
-const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
+const usd = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'USD' })
 export function money(v: N, opts: { sign?: boolean } = {}) {
   const n = toNum(v)
   if (n == null || Number.isNaN(n)) return '—'
-  const s = brl.format(Math.abs(n) < 0.005 ? 0 : n)
+  const s = usd.format(Math.abs(n) < 0.005 ? 0 : n)
   return opts.sign && n > 0.004 ? '+' + s : s
 }
 /** Preço unitário: mais casas para ativos baratos. */
@@ -15,7 +15,7 @@ export function price(v: N) {
   const n = toNum(v)
   if (n == null || Number.isNaN(n)) return '—'
   const digits = n !== 0 && Math.abs(n) < 1 ? 6 : n !== 0 && Math.abs(n) < 100 ? 4 : 2
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: digits }).format(n)
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: digits }).format(n)
 }
 /** Quantidade de cripto: mostra até 8 casas, sem zeros à direita. */
 export function qty(v: N, max = 8) {
@@ -50,7 +50,7 @@ export function ago(iso: string | null | undefined) {
 }
 /** Converte o que o usuário digitou ("1.234,56" ou "1234.56") em string decimal ("1234.56"); null se inválido. */
 export function parseDecimal(input: string): string | null {
-  let s = input.trim().replace(/\s|R\$/g, '')
+  let s = input.trim().replace(/\s|US\$|R\$|\$/g, '')
   if (!s) return null
   if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.')
   if (!/^\d*\.?\d+$|^\d+\.$/.test(s)) return null
