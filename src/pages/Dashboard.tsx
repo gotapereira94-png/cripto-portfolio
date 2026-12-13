@@ -1,29 +1,61 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { AlertTriangle, ArrowDownRight, ArrowUpRight, Coins, Plus, Receipt, RefreshCw, TrendingUp, Wallet } from 'lucide-react'
+import { AlertTriangle, ArrowDownRight, ArrowUpRight, CheckCircle2, Circle, Coins, Plus, Receipt, RefreshCw, Sparkles, TrendingUp, Wallet } from 'lucide-react'
 import { usePortfolio } from '@/lib/data'
 import { ago, money, pct, price, qty, tone } from '@/lib/format'
-import { AssetDot, Button, Card, CardHeader, Empty, PageTitle, Spinner, colorFor } from '@/components/ui'
+import { AssetDot, Button, Card, CardHeader, PageTitle, Spinner, colorFor } from '@/components/ui'
 import { DistributionDonut, EvolutionChart } from '@/components/charts'
 import { QuoteBadge } from '@/components/QuoteBadge'
+import { GlobalStrip, MarketGrid, useMarkets } from '@/components/market'
 import { cn } from '@/lib/utils'
 
 export default function Dashboard() {
   const p = usePortfolio()
   const nav = useNavigate()
   const [days, setDays] = useState(90)
+  const mk = useMarkets(p.assets)
+  const market = <MarketGrid coins={mk.data ?? []} loading={mk.isLoading} error={mk.isError} />
 
   if (p.loading) return <div className="grid h-[60vh] place-items-center"><Spinner /></div>
   if (p.error) return <p className="text-down">Erro ao carregar: {(p.error as Error).message}</p>
   const s = p.summary!
 
-  if (!p.operations.length)
+  if (!p.operations.length) {
+    const steps = [
+      { done: true, label: 'Criar sua conta' },
+      { done: p.assets.length > 0, label: 'Cadastrar seus ativos', to: '/ativos' },
+      { done: false, label: 'Registrar a primeira compra', to: '/nova' },
+      { done: Number(p.settings.exitFeePct) > 0, label: 'Definir a taxa de saída estimada', to: '/configuracoes' },
+    ]
     return (
-      <>
-        <PageTitle title="Dashboard" />
-        <Card><Empty icon={<Wallet className="size-6" />} title="Nenhuma operação ainda" text="Registre sua primeira compra para ver patrimônio, preço médio e resultados." action={<Button onClick={() => nav('/nova')}><Plus className="size-4" />Nova operação</Button>} /></Card>
-      </>
+      <div className="anim">
+        <PageTitle title="Dashboard" sub="Sua carteira ainda está vazia — enquanto isso, acompanhe o mercado." right={<Button variant="outline" size="sm" onClick={() => { void mk.refetch(); void p.live.refetch() }} loading={mk.isFetching}><RefreshCw className="size-3.5" />Atualizar</Button>} />
+        <Card className="brand-glow mb-4 overflow-hidden">
+          <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div>
+              <p className="flex items-center gap-1.5 text-sm text-brand"><Sparkles className="size-4" />Boas-vindas ao seu portfólio</p>
+              <p className="num mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{money(0)}</p>
+              <p className="mt-2 max-w-md text-sm text-muted">Registre sua primeira compra para ver patrimônio, preço médio, lucro e a evolução da carteira.</p>
+              <Button className="mt-4" onClick={() => nav('/nova')}><Plus className="size-4" />Registrar primeira operação</Button>
+            </div>
+            <div className="rounded-xl border border-line bg-panel-2 p-4 text-sm lg:w-72">
+              <p className="mb-3 text-xs font-medium text-muted">Primeiros passos</p>
+              <ul className="space-y-2.5">
+                {steps.map((st) => (
+                  <li key={st.label} className="flex items-center gap-2">
+                    {st.done ? <CheckCircle2 className="size-4 text-brand" /> : <Circle className="size-4 text-muted" />}
+                    {st.to && !st.done ? <Link to={st.to} className="hover:text-brand">{st.label}</Link> : <span className={cn(st.done && 'text-muted line-through')}>{st.label}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Card>
+        <GlobalStrip />
+        {market}
+      </div>
     )
+  }
 
   const lastLive = p.live.dataUpdatedAt ? new Date(p.live.dataUpdatedAt).toISOString() : null
   const stale = [...p.quotes.entries()].filter(([id, q]) => q.stale && p.ledger?.assets.get(id)?.quantity.gt(0))
@@ -52,7 +84,7 @@ export default function Dashboard() {
       )}
 
       {/* Patrimônio */}
-      <Card className="mb-4 overflow-hidden">
+      <Card className="brand-glow mb-4 overflow-hidden">
         <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <p className="text-sm text-muted">Patrimônio total</p>
@@ -89,7 +121,7 @@ export default function Dashboard() {
             right={
               <div className="flex rounded-lg border border-line p-0.5 text-xs">
                 {[30, 90, 365].map((d) => (
-                  <button key={d} onClick={() => setDays(d)} className={cn('rounded-md px-2 py-1 cursor-pointer', days === d ? 'bg-panel-2 text-fg' : 'text-muted')}>{d === 365 ? '1a' : `${d}d`}</button>
+                  <button key={d} onClick={() => setDays(d)} className={cn('rounded-md px-2 py-1 cursor-pointer', days === d ? 'bg-brand text-black font-medium' : 'text-muted')}>{d === 365 ? '1a' : `${d}d`}</button>
                 ))}
               </div>
             }
@@ -101,6 +133,9 @@ export default function Dashboard() {
           <DistributionDonut items={held.filter((a) => a.marketValue).map((a) => { const as = p.assetById.get(a.assetId)!; return { name: as.symbol, value: a.marketValue!.toNumber(), color: as.color || colorFor(as.symbol) } })} />
         </Card>
       </div>
+
+      <GlobalStrip />
+      {market}
 
       <Card>
         <CardHeader title="Seus ativos" right={<Link to="/ativos" className="text-xs text-muted hover:text-fg">Ver detalhes</Link>} />
@@ -161,7 +196,7 @@ export default function Dashboard() {
 function Kpi({ icon, label, value, cls }: { icon: React.ReactElement; label: string; value: string; cls?: string }) {
   return (
     <Card className="p-4">
-      <div className="mb-2 flex items-center gap-1.5 text-xs text-muted [&>svg]:size-3.5">{icon}{label}</div>
+      <div className="mb-2 flex items-center gap-1.5 text-xs text-muted [&>svg]:size-3.5 [&>svg]:text-brand">{icon}{label}</div>
       <p className={cn('num truncate text-lg font-semibold', cls)}>{value}</p>
     </Card>
   )
