@@ -25,9 +25,9 @@ export const Button = forwardRef<HTMLButtonElement, BtnProps>(({ className, vari
     className={cn(
       'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all active:scale-[.98] disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
       size === 'sm' ? 'h-8 px-3 text-xs' : 'h-10 px-4 text-sm',
-      variant === 'primary' && 'bg-up text-black hover:bg-emerald-300',
+      variant === 'primary' && 'bg-brand text-black hover:bg-yellow-300',
       variant === 'ghost' && 'text-muted hover:bg-panel-2 hover:text-fg',
-      variant === 'outline' && 'border border-line bg-panel text-fg hover:border-zinc-600',
+      variant === 'outline' && 'border border-line bg-panel text-fg hover:border-brand/60 hover:text-brand',
       variant === 'danger' && 'bg-down/15 text-down hover:bg-down/25',
       className,
     )}
@@ -38,7 +38,7 @@ export const Button = forwardRef<HTMLButtonElement, BtnProps>(({ className, vari
   </button>
 ))
 
-const field = 'w-full rounded-xl border border-line bg-panel-2 px-3 text-sm text-fg placeholder:text-zinc-600 outline-none transition focus:border-up/60 focus:ring-2 focus:ring-up/15'
+const field = 'w-full rounded-xl border border-line bg-panel-2 px-3 text-sm text-fg placeholder:text-zinc-600 outline-none transition focus:border-brand/70 focus:ring-2 focus:ring-brand/15'
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(({ className, ...p }, ref) => (
   <input ref={ref} className={cn(field, 'h-10', className)} {...p} />
 ))
@@ -95,7 +95,7 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
 export function Empty({ icon, title, text, action }: { icon: ReactNode; title: string; text?: string; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-      <div className="mb-3 rounded-2xl bg-panel-2 p-3 text-muted">{icon}</div>
+      <div className="mb-3 rounded-2xl bg-brand-dim p-3 text-brand">{icon}</div>
       <p className="font-medium">{title}</p>
       {text && <p className="mt-1 max-w-sm text-sm text-muted">{text}</p>}
       {action && <div className="mt-4">{action}</div>}
