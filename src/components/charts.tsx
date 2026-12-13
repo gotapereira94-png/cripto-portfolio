@@ -11,7 +11,7 @@ import { colorFor, Spinner } from './ui'
 
 const compact = (n: number) =>
   Math.abs(n) >= 1e6 ? `${(n / 1e6).toFixed(1).replace('.', ',')}M` : Math.abs(n) >= 1e3 ? `${(n / 1e3).toFixed(0)}k` : n.toFixed(0)
-const tip = { contentStyle: { background: '#18181c', border: '1px solid #26262c', borderRadius: 12, fontSize: 12 }, labelStyle: { color: '#8b8b95' } }
+const tip = { contentStyle: { background: '#0c0c0c', border: '1px solid #facc1540', borderRadius: 12, fontSize: 12 }, labelStyle: { color: '#9a9a9a' } }
 const shortDate = (d: string) => { const [, m, day] = d.split('-'); return `${day}/${m}` }
 
 /** Evolução do patrimônio com preços históricos reais da CoinGecko. Sem preço histórico → aviso, nunca valor inventado. */
@@ -59,18 +59,18 @@ export function EvolutionChart({ assets, operations, days, height = 260 }: { ass
       <ResponsiveContainer width="100%" height={height}>
         <AreaChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
           <defs>
-            <linearGradient id="eq" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#34d399" stopOpacity={0.28} /><stop offset="100%" stopColor="#34d399" stopOpacity={0} /></linearGradient>
+            <linearGradient id="eq" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#facc15" stopOpacity={0.25} /><stop offset="100%" stopColor="#facc15" stopOpacity={0} /></linearGradient>
           </defs>
-          <CartesianGrid stroke="#1f1f24" vertical={false} />
+          <CartesianGrid stroke="#1a1a1a" vertical={false} />
           <XAxis dataKey="date" tickFormatter={shortDate} tick={{ fill: '#6b6b75', fontSize: 11 }} axisLine={false} tickLine={false} minTickGap={32} />
           <YAxis tickFormatter={compact} tick={{ fill: '#6b6b75', fontSize: 11 }} axisLine={false} tickLine={false} width={44} />
           <Tooltip {...tip} labelFormatter={(d) => shortDate(String(d)) + (data.find((x) => x.date === d)?.partial ? ' (incompleto)' : '')} formatter={(v, n) => [money(Number(v)), n === 'equity' ? 'Patrimônio' : 'Custo da carteira']} />
           <Area type="monotone" dataKey="costBasis" stroke="#6b6b75" strokeDasharray="4 4" fill="none" strokeWidth={1.5} isAnimationActive={false} />
-          <Area type="monotone" dataKey="equity" stroke="#34d399" fill="url(#eq)" strokeWidth={2} isAnimationActive={false} />
+          <Area type="monotone" dataKey="equity" stroke="#facc15" fill="url(#eq)" strokeWidth={2} isAnimationActive={false} />
         </AreaChart>
       </ResponsiveContainer>
       <div className="mt-1 flex gap-4 px-3 text-xs text-muted">
-        <span className="flex items-center gap-1.5"><span className="h-0.5 w-3 rounded bg-up" />Patrimônio</span>
+        <span className="flex items-center gap-1.5"><span className="h-0.5 w-3 rounded bg-brand" />Patrimônio</span>
         <span className="flex items-center gap-1.5"><span className="h-0.5 w-3 rounded border-t border-dashed border-muted" />Custo da carteira</span>
       </div>
     </div>
@@ -116,7 +116,7 @@ export function MonthlyBars({ data }: { data: { month: string; realized: number 
     <div className="px-2 pb-4">
       <ResponsiveContainer width="100%" height={220}>
         <BarChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-          <CartesianGrid stroke="#1f1f24" vertical={false} />
+          <CartesianGrid stroke="#1a1a1a" vertical={false} />
           <XAxis dataKey="month" tickFormatter={label} tick={{ fill: '#6b6b75', fontSize: 11 }} axisLine={false} tickLine={false} />
           <YAxis tickFormatter={compact} tick={{ fill: '#6b6b75', fontSize: 11 }} axisLine={false} tickLine={false} width={44} />
           <ReferenceLine y={0} stroke="#33333a" />
