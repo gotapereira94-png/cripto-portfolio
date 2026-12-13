@@ -5,24 +5,27 @@
 @theme {
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
-  --color-bg: #09090b;
-  --color-panel: #121215;
-  --color-panel-2: #18181c;
-  --color-line: #26262c;
-  --color-muted: #8b8b95;
-  --color-fg: #ededf0;
+  --color-bg: #000000;
+  --color-panel: #0c0c0c;
+  --color-panel-2: #161616;
+  --color-line: #242424;
+  --color-muted: #9a9a9a;
+  --color-fg: #ffffff;
+  --color-brand: #facc15;
+  --color-brand-dim: #facc151f;
   --color-up: #34d399;
   --color-up-dim: #10b98126;
   --color-down: #f87171;
   --color-down-dim: #ef444426;
-  --color-warn: #fbbf24;
+  --color-warn: #fb923c;
 }
 
 html, body, #root { background: var(--color-bg); color: var(--color-fg); min-height: 100%; }
 body { font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 input, select, textarea { color-scheme: dark; }
-::selection { background: #34d39940; }
+::selection { background: #facc1555; color: #fff; }
+.brand-glow { background: radial-gradient(120% 140% at 100% 0%, #facc1522 0%, transparent 55%), var(--color-panel); }
 @keyframes fade-up { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
 .anim { animation: fade-up .35s ease both; }
 .scrollbar-none::-webkit-scrollbar { display: none; }
