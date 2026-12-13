@@ -46,7 +46,7 @@ export default function Analytics() {
             {feeByKind.map(({ k, v }) => (
               <div key={k}>
                 <div className="mb-1 flex justify-between text-sm"><span>{FEE_LABEL[k]}</span><span className="num">{money(v)}</span></div>
-                <div className="h-1.5 rounded-full bg-panel-2"><div className="h-full rounded-full bg-up/70 transition-all duration-700" style={{ width: `${(v / feeMax) * 100}%` }} /></div>
+                <div className="h-1.5 rounded-full bg-panel-2"><div className="h-full rounded-full bg-brand/80 transition-all duration-700" style={{ width: `${(v / feeMax) * 100}%` }} /></div>
               </div>
             ))}
           </div>
