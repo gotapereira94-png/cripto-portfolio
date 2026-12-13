@@ -178,7 +178,7 @@ export default function NewOperation() {
               <div>
                 <Label hint={priced ? undefined : 'opcional'}>Cotação (US$)</Label>
                 <Input inputMode="decimal" className="num" placeholder="0,00" value={vals.unitPrice} onChange={(e) => setField('unitPrice', e.target.value)} />
-                {quote && <button type="button" onClick={() => setField('unitPrice', toInput(new Decimal(quote.price).toDecimalPlaces(8)))} className="mt-1 block text-left text-xs text-muted hover:text-up cursor-pointer">Usar atual: {price(quote.price)}</button>}
+                {quote && <button type="button" onClick={() => setField('unitPrice', toInput(new Decimal(quote.price).toDecimalPlaces(8)))} className="mt-1 block text-left text-xs text-muted hover:text-brand cursor-pointer">Usar atual: {price(quote.price)}</button>}
               </div>
             )}
             {priced && (
