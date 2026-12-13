@@ -21,8 +21,8 @@ export default function Login() {
     <div className="grid min-h-dvh place-items-center p-4">
       <div className="anim w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="mb-4 grid size-12 place-items-center rounded-2xl border border-line bg-panel text-up"><LineChart className="size-6" /></div>
-          <h1 className="text-2xl font-semibold tracking-tight">Portfólio Cripto</h1>
+          <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-brand text-black"><LineChart className="size-6" /></div>
+          <h1 className="text-2xl font-semibold tracking-tight">Portfólio <span className="text-brand">Cripto</span></h1>
           <p className="mt-1 text-sm text-muted">Acesso privado</p>
         </div>
         <Card className="p-5">
